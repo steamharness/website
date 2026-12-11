@@ -1,19 +1,21 @@
-# SteamHarness 官网
+# SteamHarness Website
 
-SteamHarness 的公开官网使用 Vite、React 和 Tailwind CSS 构建。首页提供 Windows x64 下载、Store、文档链接和双语 Studio 截图。下载版本由公开 Server 接口提供。
+The SteamHarness homepage introduces the project, links to the Windows x64 Studio download, and shows what Bots, workflows, and boards look like in Studio. The site is built with Vite, React, and Tailwind CSS. The Studio download button reads version information from the public release endpoint.
 
-## 本地开发
+[Live website](https://steamharness.yuhe.space/) · [SteamHarness source](https://github.com/steamharness/steamharness) · [简体中文](README.zh-CN.md)
 
-使用 Node.js 24.18.0 或同一主版本的较新版本。
+## Develop locally
+
+Use Node.js 24.18.0 or a newer 24.x release.
 
 ```sh
 corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-打开终端显示的地址。开发服务器默认使用本机控制台和 Store。要用正式服务验证下载，可以运行 `STEAMHARNESS_SERVICE_CHANNEL=main corepack pnpm dev`。
+Open the URL printed by Vite. In development, the Console and Store links point to the local services. To check the download button against the production release endpoint, run `STEAMHARNESS_SERVICE_CHANNEL=main corepack pnpm dev`.
 
-## 验证与发布
+## Verify and publish
 
 ```sh
 corepack pnpm typecheck
@@ -21,4 +23,6 @@ corepack pnpm test
 corepack pnpm build
 ```
 
-推送 `main` 时，GitHub Actions 运行这些检查并将 `dist/` 发布到 GitHub Pages。官网地址是 [steamharness.yuhe.space](https://steamharness.yuhe.space/)。
+On each push to `main`, GitHub Actions runs these checks and publishes `dist/` to GitHub Pages.
+
+[Deployment workflow](.github/workflows/pages.yml) · [MIT license](LICENSE)
