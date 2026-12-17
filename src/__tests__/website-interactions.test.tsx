@@ -59,23 +59,31 @@ describe("website visitor journeys", () => {
     render(<App />);
     expect(await screen.findByRole("link", { name: "Studio 安装指南" })).toHaveAttribute("href", new URL("guides/studio/installation", SITE_LINKS.docs).href);
     expect(screen.queryByRole("link", {name: "下载 Studio · Windows x64"})).toBeNull();
+    expect(screen.queryByRole("link", {name: "下载 Studio · macOS Apple Silicon"})).toBeNull();
     await act(async () => { setWebsiteLocalePreference("en"); });
     expect(screen.getByRole("link", { name: "Studio setup guide" })).toHaveAttribute("href", new URL("en/guides/studio/installation", SITE_LINKS.docs).href);
   });
 
   it("pairs every download with the same release ID and localizes its version notes", async () => {
-    const version = "1.141.0";
+    const version = "0.1.15";
     const zh = `https://docs.steamharness.yuhe.space/guides/releases/studio/v${version}/`;
     const en = `https://docs.steamharness.yuhe.space/en/guides/releases/studio/v${version}/`;
-    vi.mocked(fetch).mockResolvedValue(Response.json({ releaseId: "selected-build", version, distribution: "github", docsUrls: { "zh-CN": zh, en } }));
+    const windowsHref = SITE_LINKS.studio.replace("/latest/download", "/selected-build/download");
+    const macosHref = `${windowsHref}?platform=darwin-arm64`;
+    vi.mocked(fetch).mockResolvedValue(Response.json({
+      releaseId: "selected-build", version, distribution: "github", docsUrls: { "zh-CN": zh, en },
+      macos: { platform: "darwin-arm64", downloadUrl: "https://untrusted.example/installer" },
+    }));
     render(<App />);
-    const notes = await screen.findByRole("link", { name: /v1\.141\.0/u });
+    const notes = await screen.findByRole("link", { name: "查看 v0.1.15 更新日志" });
     expect(notes).toHaveAttribute("href", zh);
     for (const link of screen.getAllByRole("link", { name: "下载 Studio · Windows x64" })) {
-      expect(link).toHaveAttribute("href", SITE_LINKS.studio.replace("/latest/download", "/selected-build/download"));
+      expect(link).toHaveAttribute("href", windowsHref);
     }
+    expect(screen.getByRole("link", { name: "下载 Studio · macOS Apple Silicon" })).toHaveAttribute("href", macosHref);
     await act(async () => { setWebsiteLocalePreference("en"); });
-    expect(screen.getByRole("link", { name: "View v1.141.0 release notes" })).toHaveAttribute("href", en);
+    expect(screen.getByRole("link", { name: "Download Studio · macOS Apple Silicon" })).toHaveAttribute("href", macosHref);
+    expect(screen.getByRole("link", { name: "View v0.1.15 release notes" })).toHaveAttribute("href", en);
   });
 
   it("switches the illustrated project and exposes only the selected panel", () => {

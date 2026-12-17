@@ -38,6 +38,7 @@ export const en = {
   installationGuide: "Studio setup guide",
   packageUnavailable: "The Windows x64 installer is currently unavailable for this channel.",
   downloadAction: "Download Studio · Windows x64",
+  downloadMacAction: "Download Studio · macOS Apple Silicon",
   studioReleaseNotes: "View v{{version}} release notes",
   browseStore: "Browse Store",
   studioTitle: "Studio project preview",

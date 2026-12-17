@@ -38,6 +38,7 @@ export const zhCN = {
   installationGuide: "Studio 安装指南",
   packageUnavailable: "当前渠道暂无 Windows x64 安装包，可按指南从源码启动。",
   downloadAction: "下载 Studio · Windows x64",
+  downloadMacAction: "下载 Studio · macOS Apple Silicon",
   studioReleaseNotes: "查看 v{{version}} 更新日志",
   browseStore: "浏览商店",
   studioTitle: "Studio 项目运行预览",

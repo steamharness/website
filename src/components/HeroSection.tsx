@@ -33,6 +33,14 @@ export function HeroSection({ release }: { release: StudioReleaseStatus }) {
               </a>
             </Button>
           )}
+          {release.state === "ready" && release.release.macosHref && (
+            <Button asChild size="lg">
+              <a href={release.release.macosHref}>
+                <Download aria-hidden="true" />
+                {t("downloadMacAction")}
+              </a>
+            </Button>
+          )}
           <Button asChild variant="outline" size="lg">
             <a href={SITE_LINKS.store}>
               {t("browseStore")}

@@ -31,6 +31,7 @@ export function docsPage(language: string, route = ""): string {
 
 export interface StudioDownload {
   href: string;
+  macosHref?: string;
   version: string;
   docsUrls: Record<"zh-CN" | "en", string>;
 }
@@ -46,7 +47,7 @@ export async function loadStudioDownload(signal: AbortSignal): Promise<StudioRel
     const response = await fetch(metadata, { signal, cache: "no-store" });
     if (response.status === 404) return { state: "missing" };
     if (!response.ok) return { state: "unknown" };
-    const { releaseId, version, distribution, docsUrls } = await response.json();
+    const { releaseId, version, distribution, docsUrls, macos } = await response.json();
     if (typeof releaseId !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,119}$/u.test(releaseId) || releaseId === "latest"
       || typeof version !== "string" || !/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*)?$/u.test(version)) return { state: "unknown" };
     const publicRelease = distribution === "github";
@@ -56,10 +57,14 @@ export async function loadStudioDownload(signal: AbortSignal): Promise<StudioRel
     const zh = new URL(route, docsOrigin).href;
     const en = new URL(`/en${route}`, docsOrigin).href;
     if (docsUrls?.["zh-CN"] !== zh || docsUrls?.en !== en) return { state: "unknown" };
-    return {
-      state: "ready",
-      release: { href: metadata.replace(/\/latest$/u, `/${releaseId}/download`), version, docsUrls: { "zh-CN": zh, en } },
-    };
+    const href = metadata.replace(/\/latest$/u, `/${releaseId}/download`);
+    const release: StudioDownload = { href, version, docsUrls: { "zh-CN": zh, en } };
+    if (macos?.platform === "darwin-arm64") {
+      const macosUrl = new URL(href);
+      macosUrl.searchParams.set("platform", macos.platform);
+      release.macosHref = macosUrl.href;
+    }
+    return { state: "ready", release };
   } catch {
     return { state: "unknown" };
   }
