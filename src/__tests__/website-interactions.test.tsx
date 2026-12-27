@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "@/App";
 import {
@@ -10,6 +10,12 @@ import { SITE_LINKS } from "@/lib/links";
 import { THEME_STORAGE_KEY } from "@/state";
 
 beforeEach(() => {
+  window.history.replaceState(null, "", window.location.pathname);
+  // jsdom does not implement layout or scrolling. Observe the element selected on mount.
+  Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+    configurable: true,
+    value: vi.fn(),
+  });
   vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 503 })));
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
   localStorage.clear();
@@ -137,7 +143,15 @@ describe("website visitor journeys", () => {
     expect(screen.getByText("界面示意")).toBeVisible();
   });
 
-  it("closes mobile navigation after an anchor is chosen", () => {
+  it("scrolls to the requested section when opening a deep link", async () => {
+    window.history.replaceState(null, "", "#studio");
+    render(<App />);
+    const scroll = vi.mocked(HTMLElement.prototype.scrollIntoView);
+    await waitFor(() => expect(scroll).toHaveBeenCalledOnce());
+    expect(scroll.mock.contexts[0]).toBe(document.getElementById("studio"));
+  });
+
+  it("closes mobile navigation and focuses the selected section", async () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "打开导航菜单" }));
     const dialog = screen.getByRole("dialog");
@@ -148,6 +162,7 @@ describe("website visitor journeys", () => {
     );
     fireEvent.click(within(dialog).getByRole("link", { name: "运行指南" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(document.getElementById("product")).toHaveFocus());
   });
 
   it("updates content, document metadata, and the saved locale together", async () => {
