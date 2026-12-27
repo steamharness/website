@@ -1,6 +1,8 @@
 # SteamHarness Website
 
-The SteamHarness homepage introduces the project, links to the Windows x64 Studio download, and shows what Bots, workflows, and boards look like in Studio. The site is built with Vite, React, and Tailwind CSS. The Studio download button reads version information from the public release endpoint.
+Watch a 30-second overview or choose one of eight feature videos. The interactive demo follows a single video project from a Bot conversation through a workflow to a Kanban board.
+
+The site uses Vite, React and Tailwind CSS. The release endpoint supplies the Studio version for the Windows x64 installer, the macOS Apple Silicon installer when available, and the release notes. If the channel returns 404, the page links to the setup guide.
 
 [Live website](https://steamharness.yuhe.space/) · [SteamHarness source](https://github.com/steamharness/steamharness) · [简体中文](README.zh-CN.md)
 
@@ -14,6 +16,10 @@ corepack pnpm dev
 ```
 
 Open the URL printed by Vite. In development, the Console and Store links point to the local services. To check the download button against the production release endpoint, run `STEAMHARNESS_SERVICE_CHANNEL=main corepack pnpm dev`.
+
+## Preview the videos
+
+The site serves MP4 files, WebP artwork and WebVTT captions from [public/films](public/films). Open the browser’s Network panel and reload the page. No MP4 should load until you select a video. Open one in a narrow portrait viewport to check the portrait cut. On the English site, English captions appear by default.
 
 ## Verify and publish
 

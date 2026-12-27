@@ -32,6 +32,7 @@ export function docsPage(language: string, route = ""): string {
 export interface StudioDownload {
   href: string;
   macosHref?: string;
+  githubRelease?: string;
   version: string;
   docsUrls: Record<"zh-CN" | "en", string>;
 }
@@ -59,6 +60,7 @@ export async function loadStudioDownload(signal: AbortSignal): Promise<StudioRel
     if (docsUrls?.["zh-CN"] !== zh || docsUrls?.en !== en) return { state: "unknown" };
     const href = metadata.replace(/\/latest$/u, `/${releaseId}/download`);
     const release: StudioDownload = { href, version, docsUrls: { "zh-CN": zh, en } };
+    if (publicRelease) release.githubRelease = `${SITE_LINKS.repository}/releases/tag/studio/v${version}`;
     if (macos?.platform === "darwin-arm64") {
       const macosUrl = new URL(href);
       macosUrl.searchParams.set("platform", macos.platform);

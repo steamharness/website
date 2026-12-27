@@ -1,101 +1,63 @@
 import {
-  Bot,
-  Boxes,
-  Check,
-  CircleCheck,
-  FileText,
-  Folder,
-  ListChecks,
-  Maximize2,
-  Monitor,
-  Workflow,
+  Bot, CircleCheck, Clapperboard, Film, FolderOpen, LayoutDashboard,
+  ListVideo, Maximize2, Play, Video, Workflow,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { FilmPlayer } from "@/components/FilmPlayer";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
+  Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTranslation } from "@/i18n/react";
+import { filmAsset } from "@/lib/films";
 
 const entries = [
   {
-    id: "bot",
-    label: "Bot",
-    icon: Bot,
-    screenshot: "conversation",
-    description: "botDescription",
-    imageAlt: "botImageAlt",
-    width: 1120,
-    height: 780,
+    id: "bot", label: "Bot", icon: Bot, illustration: BotExample,
+    description: "botDescription", screenshot: "conversation", imageAlt: "botImageAlt", width: 1120, height: 780,
   },
   {
-    id: "workflow",
-    label: "Workflow",
-    icon: Workflow,
-    screenshot: "workflow-result",
-    description: "flowDescription",
-    imageAlt: "flowImageAlt",
-    width: 1120,
-    height: 260,
+    id: "workflow", label: "Workflow", icon: Workflow, illustration: WorkflowExample,
+    description: "flowDescription", screenshot: "workflow-result", imageAlt: "flowImageAlt", width: 1120, height: 260,
   },
   {
-    id: "kanban",
-    label: "Kanban",
-    icon: Boxes,
-    screenshot: "kanban",
-    description: "boardDescription",
-    imageAlt: "boardImageAlt",
-    width: 1390,
-    height: 380,
+    id: "kanban", label: "Kanban", icon: LayoutDashboard, illustration: KanbanExample,
+    description: "boardDescription", screenshot: "kanban", imageAlt: "boardImageAlt", width: 1390, height: 380,
   },
 ] as const;
-type PreviewEntry = (typeof entries)[number];
+type Entry = (typeof entries)[number];
 
 export function StudioPreview() {
   const { t } = useTranslation();
   return (
-    <section className="preview-stage" id="studio" aria-label={t("studioTitle")}>
-      <div className="preview-window">
-        <div className="window-bar">
-          <div>
-            <Monitor aria-hidden="true" />
-            <span>Studio</span>
-            <span className="window-divider" aria-hidden="true">
-              /
-            </span>
-            <strong>{t("sampleName")}</strong>
-          </div>
-          <span className="sample-label">{t("demoNotice")}</span>
-        </div>
-        <Tabs defaultValue="bot" className="preview-tabs">
-          <TabsList className="entry-tabs" aria-label={t("demoTabsLabel")}>
-            {entries.map(({ id, icon: Icon, label }) => (
+    <section className="preview-section" id="studio" tabIndex={-1} aria-label={t("studioTitle")}>
+      <Tabs defaultValue="bot" className="site-container preview-layout">
+        <div className="preview-intro">
+          <p className="eyebrow">{t("previewLabel")}</p>
+          <h2>{t("previewTitle")}</h2>
+          <TabsList aria-label={t("demoTabsLabel")} className="entry-tabs">
+            {entries.map(({ id, label, icon: Icon }) => (
               <TabsTrigger key={id} value={id}>
-                <Icon aria-hidden="true" />
-                {label}
+                <Icon aria-hidden="true" /> {label}
               </TabsTrigger>
             ))}
           </TabsList>
-          {entries.map((entry) => (
-            <TabsContent value={entry.id} key={entry.id} className="entry-panel">
-              <div className="entry-example">
-                {entry.id === "bot" && <BotExample />}
-                {entry.id === "workflow" && <WorkflowExample />}
-                {entry.id === "kanban" && <KanbanExample />}
+        </div>
+        {entries.map((entry) => (
+          <TabsContent key={entry.id} value={entry.id} className="entry-panel">
+            <div className="entry-copy">
+              <p>{t(entry.description)}</p>
+              <StudioScreenshot entry={entry} />
+            </div>
+            <div className="sample-window">
+              <div className="sample-bar">
+                <strong><Clapperboard aria-hidden="true" />{t("sampleName")}</strong>
+                <span>{t("demoNotice")}</span>
               </div>
-              <div className="preview-caption">
-                <p>{t(entry.description)}</p>
-                <StudioScreenshot entry={entry} />
-              </div>
-            </TabsContent>
-          ))}
-        </Tabs>
-      </div>
+              <entry.illustration />
+            </div>
+          </TabsContent>
+        ))}
+      </Tabs>
     </section>
   );
 }
@@ -103,21 +65,22 @@ export function StudioPreview() {
 function BotExample() {
   const { t } = useTranslation();
   return (
-    <div className="bot-example">
+    <div className="bot-sample">
       <p className="user-message">{t("sampleQuestion")}</p>
       <div className="assistant-message">
-        <span className="assistant-icon">
-          <Bot aria-hidden="true" />
-        </span>
+        <span className="assistant-icon"><Bot aria-hidden="true" /></span>
         <div>
           <strong>{t("sampleAssistant")}</strong>
           <p>{t("sampleAnswer")}</p>
-          <div className="tool-receipt">
-            <FileText aria-hidden="true" />
-            <code>release-checklist.md</code>
-            <Check aria-hidden="true" />
-            <span className="sr-only">{t("fileRead")}</span>
-          </div>
+          <FilmPlayer id="bot">
+            <button type="button" className="sample-result">
+              <span className="poster" data-film="bot">
+                <img src={filmAsset("bot", "webp")} width="96" height="72" loading="lazy" alt="" />
+              </span>
+              <span>{t("sampleFilm")} <small>MP4 · 0:18</small></span>
+              <Play aria-hidden="true" />
+            </button>
+          </FilmPlayer>
         </div>
       </div>
     </div>
@@ -127,63 +90,60 @@ function BotExample() {
 function WorkflowExample() {
   const { t } = useTranslation();
   return (
-    <div className="flow-example">
-      <div className="example-title">
-        <Workflow aria-hidden="true" />
-        <strong>{t("flowOperation")}</strong>
-      </div>
+    <div className="flow-sample">
+      <strong><Video aria-hidden="true" /> {t("flowOperation")}</strong>
       <ol>
-        {(["flowInput", "flowCheck", "flowResult"] as const).map((step) => (
+        {([
+          [ListVideo, "flowInput"],
+          [Film, "flowRender"],
+          [FolderOpen, "flowResult"],
+        ] as const).map(([Icon, step]) => (
           <li key={step}>
-            <CircleCheck aria-hidden="true" />
+            <Icon aria-hidden="true" />
             {t(step)}
+            <CircleCheck aria-hidden="true" />
           </li>
         ))}
       </ol>
-      <div className="flow-output">
-        <ListChecks aria-hidden="true" />
-        <span>{t("sampleAnswer")}</span>
-      </div>
+      <p>{t("flowOutput")}</p>
     </div>
   );
 }
 
 function KanbanExample() {
   const { t } = useTranslation();
-  const columns = [
-    ["boardTodo", "boardTest"],
-    ["boardDoing", "boardReview"],
-    ["boardDone", "boardNotes"],
-  ] as const;
   return (
-    <div className="board-example">
-      <div className="example-title">
-        <Folder aria-hidden="true" />
-        <strong>{t("boardTitle")}</strong>
-      </div>
-      <div className="board-columns">
-        {columns.map(([status, task]) => (
-          <div key={status} className="board-lane">
-            <strong>{t(status)}</strong>
-            <p>{t(task)}</p>
-          </div>
+    <div className="board-sample">
+      <strong><FolderOpen aria-hidden="true" /> {t("boardTitleLabel")}</strong>
+      <ul>
+        {(["bot", "flow", "board"] as const).map((id) => (
+          <li key={id}>
+            <FilmPlayer id={id}>
+              <button type="button">
+                <span className="poster" data-film={id}>
+                  <img src={filmAsset(id, "webp")} loading="lazy" width="170" height="140" alt="" />
+                  <span className="runtime"><Play aria-hidden="true" /> 0:18</span>
+                </span>
+                {t(`${id}Title`)}
+              </button>
+            </FilmPlayer>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
 
-function StudioScreenshot({ entry }: { entry: PreviewEntry }) {
+function StudioScreenshot({ entry }: { entry: Entry }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language === "en" ? "en" : "zh-cn";
   const title = t("screenshotTitle", { type: entry.label });
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size="sm" variant="ghost" aria-label={title}>
-          <Maximize2 aria-hidden="true" />
-          {t("viewScreenshot")}
-        </Button>
+        <button type="button" className="text-link" aria-label={title}>
+          <Maximize2 aria-hidden="true" /> {t("viewScreenshot")}
+        </button>
       </DialogTrigger>
       <DialogContent className="screenshot-dialog">
         <DialogHeader>

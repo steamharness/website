@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.500
+[Music] Find out which step failed.
+
+00:00:05.500 --> 00:00:11.160
+Open the failed run and inspect its trace.
+
+00:00:11.160 --> 00:00:15.620
+Check the inputs, outputs and error log together.
+
+00:00:15.620 --> 00:00:18.000
+Select a step in Trace.

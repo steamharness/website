@@ -1,6 +1,6 @@
 import { useTranslation } from "@/i18n/react";
 import {
-  MonitorCog,
+  Globe,
   MonitorSmartphone,
   Moon,
   Sun,
@@ -44,7 +44,7 @@ export function AppearanceMenu({
           aria-label={t("appearanceLabel")}
           title={t("appearanceLabel")}
         >
-          <MonitorCog aria-hidden="true" />
+          <Globe aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
