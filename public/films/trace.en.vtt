@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.500
-[Music] Find out which step failed.
+00:00:00.600 --> 00:00:02.667
+The city is right there on the form.
 
-00:00:05.500 --> 00:00:11.160
-Open the failed run and inspect its trace.
+00:00:02.667 --> 00:00:04.500
+Why did the report fail?
 
-00:00:11.160 --> 00:00:15.620
-Check the inputs, outputs and error log together.
+00:00:05.867 --> 00:00:08.400
+Open the trace for this run,
 
-00:00:15.620 --> 00:00:18.000
-Select a step in Trace.
+00:00:08.400 --> 00:00:10.533
+then select the failed city lookup.
+
+00:00:11.433 --> 00:00:13.333
+The workflow expects “City”.
+
+00:00:13.333 --> 00:00:15.433
+The column says “City Name”.

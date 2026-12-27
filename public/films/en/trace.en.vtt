@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.533 --> 00:00:03.000
+The city is right there on the form.
+
+00:00:03.000 --> 00:00:04.800
+Why did the report fail?
+
+00:00:05.867 --> 00:00:07.700
+Open the trace for this run,
+
+00:00:07.700 --> 00:00:10.133
+then select the failed city lookup.
+
+00:00:11.433 --> 00:00:13.333
+The workflow expects “City”.
+
+00:00:13.333 --> 00:00:15.433
+The column says “City Name”.

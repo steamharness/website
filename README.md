@@ -19,7 +19,9 @@ Open the URL printed by Vite. In development, the Console and Store links point 
 
 ## Preview the videos
 
-The site serves MP4 files, WebP artwork and WebVTT captions from [public/films](public/films). Open the browser’s Network panel and reload the page. No MP4 should load until you select a video. Open one in a narrow portrait viewport to check the portrait cut. On the English site, English captions appear by default.
+The site serves MP4 files, WebP artwork and WebVTT captions from [public/films](public/films). Open the browser’s Network panel and reload the page. No MP4 should load until you select a video. Open one in a narrow portrait viewport to check the portrait cut. The player starts with AI narration and captions in the site's language. Use the audio selector to switch between Mandarin and English without losing your place. Change captions separately in the browser's video controls.
+
+The Mandarin videos and their two caption tracks live in `public/films/`. The English videos and caption tracks live in `public/films/en/`. Both versions use the same Chinese interface illustrations. Each voice has its own cue times, shared by the landscape and portrait cuts.
 
 ## Verify and publish
 

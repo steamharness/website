@@ -201,7 +201,8 @@ describe("Studio films", () => {
     expect(video).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/overview.mp4`);
     expect(video.controls && video.playsInline && video.autoplay).toBe(true);
     expect(video.querySelectorAll("track")).toHaveLength(2);
-    expect(video.querySelector("track[default]")).toBeNull();
+    expect(video.querySelector("track[default]")).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/overview.zh.vtt`);
+    expect(within(dialog).getByRole("combobox", { name: "解说语言" })).toHaveValue("zh");
     fireEvent.click(within(dialog).getByRole("button", { name: "下一部短片" }));
     expect(video.isConnected).toBe(false);
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledOnce();
@@ -219,16 +220,48 @@ describe("Studio films", () => {
     vi.mocked(window.matchMedia).mockReturnValueOnce({matches: true} as MediaQueryList);
     fireEvent.click(screen.getByRole("button", { name: /Bot assistant/ }));
     const video = screen.getByRole("dialog").querySelector("video")!;
-    expect(video).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/bot-portrait.mp4`);
-    expect(video.querySelector("track[default]")).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/bot.en.vtt`);
+    expect(video).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/en/bot-portrait.mp4`);
+    expect(video.querySelector("track[default]")).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/en/bot.en.vtt`);
     fireEvent.error(video);
     expect(screen.getByRole("alert")).toHaveTextContent("The video could not load.");
     expect(screen.getByRole("link", {name: "Open alternate MP4"})).toHaveAttribute(
-      "href", `${import.meta.env.BASE_URL}films/bot.mp4`,
+      "href", `${import.meta.env.BASE_URL}films/en/bot.mp4`,
     );
     fireEvent.click(screen.getByRole("button", {name: "Next video"}));
-    expect(document.querySelector("video")).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/flow-portrait.mp4`);
+    expect(document.querySelector("video")).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/en/flow-portrait.mp4`);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  });
+
+  it("changes only the narration, preserves the paused position and keeps the dub for the next film", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /观看 Studio 介绍/u }));
+    const first = document.querySelector("video")!;
+    Object.defineProperties(first, {
+      readyState: { value: 4 },
+      textTracks: { value: [{ mode: "showing", language: "zh-CN" }] },
+    });
+    first.currentTime = 7.16;
+    first.playbackRate = 1.25;
+    first.volume = 0.6;
+    first.muted = true;
+    fireEvent.change(screen.getByRole("combobox", { name: "解说语言" }), { target: { value: "en" } });
+    const second = document.querySelector("video")!;
+    expect(first.isConnected).toBe(false);
+    expect(second).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/en/overview.mp4`);
+    expect(second.autoplay).toBe(false);
+    fireEvent.loadedMetadata(second);
+    expect(second.currentTime).toBeCloseTo(7.16);
+    expect(second.volume).toBeCloseTo(0.6);
+    expect(second.muted).toBe(true);
+    expect(second.playbackRate).toBe(1.25);
+    expect(second.querySelector("track[default]")).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/en/overview.zh.vtt`);
+    fireEvent.click(screen.getByRole("button", { name: "下一部短片" }));
+    const third = document.querySelector("video")!;
+    fireEvent.loadedMetadata(third);
+    expect(third).toHaveAttribute("src", `${import.meta.env.BASE_URL}films/en/desk.mp4`);
+    expect(third.currentTime).toBe(0);
+    expect(third.autoplay).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "关闭" }));
   });
 
   it("opens the film shown in the Bot reply and pauses it when the page is hidden", () => {

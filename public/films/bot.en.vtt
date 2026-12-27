@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.500
-[Music] Start with a task you want to automate.
+00:00:00.567 --> 00:00:02.233
+Still counting signups by hand
 
-00:00:05.500 --> 00:00:11.160
-Choose a folder and ask the Bot to write the code.
+00:00:02.233 --> 00:00:04.567
+for each channel?
 
-00:00:11.160 --> 00:00:15.620
-Check the tool and its inputs before you approve.
+00:00:05.867 --> 00:00:07.767
+Give the assistant your spreadsheet.
 
-00:00:15.620 --> 00:00:18.000
-Open the steamharness assistant.
+00:00:07.767 --> 00:00:10.300
+Ask for a dashboard by channel.
+
+00:00:11.433 --> 00:00:13.667
+Review the file it wants to write
+
+00:00:13.667 --> 00:00:15.533
+before you approve.

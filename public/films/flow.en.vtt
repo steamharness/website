@@ -1,13 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.500
-[Music] Reuse a workflow with new inputs.
+00:00:00.500 --> 00:00:02.633
+Does the southern team have to wait
 
-00:00:05.500 --> 00:00:11.160
-Run two weekly reports at once, one per region.
+00:00:02.633 --> 00:00:04.733
+for the eastern report to finish?
 
-00:00:11.160 --> 00:00:15.620
-Track or stop each run separately.
+00:00:05.867 --> 00:00:08.333
+Select South and run the workflow again.
 
-00:00:15.620 --> 00:00:18.000
-Automate recurring tasks.
+00:00:08.333 --> 00:00:10.767
+Both reports are now in progress.
+
+00:00:11.433 --> 00:00:13.500
+Read the eastern report
+
+00:00:13.500 --> 00:00:15.600
+while the southern one finishes.
